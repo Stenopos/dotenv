@@ -1,6 +1,6 @@
 // dotenv: read `.env` files, one KEY=VALUE per line, into an ordered set of
 // variables. `parse` is pure; `load` reads a file, so the package uses the
-// File capability, and a project grants it File (`tagma add` does).
+// File capability, and a project grants it File (`tagma dependency add` does).
 //
 //   # a comment
 //   export PORT=8080            `export ` is allowed and ignored

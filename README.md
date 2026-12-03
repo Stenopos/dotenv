@@ -4,10 +4,10 @@ Read `.env` files in Stenopos: one `KEY=VALUE` per line, into an ordered set
 of variables. The first package published to the Stenopos registry.
 
 ```bash
-tagma add stenopos/dotenv
+tagma dependency add stenopos/dotenv
 ```
 
-`tagma add` grants it the one capability its code uses, `File` (for `load`):
+`tagma dependency add` grants it the one capability its code uses, `File` (for `load`):
 
 ```toml
 [dependencies]
