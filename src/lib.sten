@@ -25,7 +25,7 @@ pub struct Dotenv {
         if (i < 0) {
             return null
         }
-        return this.values.get(i)
+        return this.values.get(i).clone()
     }
 
     // The value of `key`, or `fallback` when the file doesn't set it.
@@ -34,7 +34,7 @@ pub struct Dotenv {
         if (i < 0) {
             return fallback
         }
-        return this.values.get(i)
+        return this.values.get(i).clone()
     }
 
     pub func has(str key) -> bool {

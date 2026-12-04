@@ -11,7 +11,7 @@ tagma dependency add stenopos/dotenv
 
 ```toml
 [dependencies]
-dotenv = { package = "stenopos/dotenv", version = "1.0.0", allow = ["File"] }
+dotenv = { package = "stenopos/dotenv", version = "1.0.1", allow = ["File"] }
 ```
 
 ```stenopos
