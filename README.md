@@ -67,7 +67,7 @@ Raise `version` in `Tagma.toml`, commit, and tag the commit `v<version>`.
 CI tests the tagged commit, finds its capabilities, and publishes the
 version to the registry, signed by the Stenopos CI publisher key.
 
-This repository is developed on the Stenopos Gitea server; the GitHub copy is
-published automatically after every build and test passes.
+This repository is published here automatically after every build and test
+passes.
 
 *Ἀσφάλεια περὶ πλείστου: security above all.*
