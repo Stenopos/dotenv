@@ -35,6 +35,14 @@ func quoting() -> void {
 }
 
 @test
+func text_that_is_not_ascii() -> void {
+    Dotenv env = parse("CITY=\"Zürich ☕\"\nNAME='Zoë'\nBAD=\"\\é\"\n")
+    expect(env.get_or("CITY", "") == "Zürich ☕", "a double-quoted value keeps its characters whole")
+    expect(env.get_or("NAME", "") == "Zoë", "a single-quoted one too")
+    expect(env.problems.len() == 1 && env.problems.get(0).index_of("unknown escape \\é") >= 0, "an unknown escape names its whole character")
+}
+
+@test
 func last_value_wins() -> void {
     Dotenv env = parse("X=1\nY=2\nX=3\n")
     expect(env.len() == 2, "a key is kept once")

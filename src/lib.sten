@@ -109,14 +109,15 @@ func double_quoted(str s, List[str] problem) -> str {
             } else if (e == '\\') {
                 out = out + "\\"
             } else {
-                problem.push("unknown escape \\" + s.substring(i + 1, i + 2) + " (use \\n \\t \\r \\\" or \\\\)")
+                problem.push("unknown escape \\" + s.char_at(i + 1) + " (use \\n \\t \\r \\\" or \\\\)")
                 return out
             }
             i += 2
             continue
         }
-        out = out + s.substring(i, i + 1)
-        i += 1
+        str ch = s.char_at(i)                  // a whole character: a str is UTF-8 text
+        out = out + ch
+        i += ch.len()
     }
     problem.push("a double-quoted value is not closed (values are one line)")
     return out
