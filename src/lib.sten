@@ -82,7 +82,7 @@ func only_comment(str rest) -> bool {
 
 // A double-quoted value's text (after the opening quote), with its escapes
 // resolved; `problem` gets a message when it is not closed or has a bad escape.
-func double_quoted(str s, List[str] problem) -> str {
+func double_quoted(str s, mut List[str] problem) -> str {
     str out = ""
     int64 i = 0
     while (i < s.len()) {
@@ -125,10 +125,10 @@ func double_quoted(str s, List[str] problem) -> str {
 
 // The value part of a line (after `=`); `problem` gets a message when it is
 // malformed.
-func value_of(str raw, List[str] problem) -> str {
+func value_of(str raw, mut List[str] problem) -> str {
     str v = raw.trim()
     if (v.starts_with("\"")) {
-        return double_quoted(v.substring(1, v.len()), problem)
+        return double_quoted(v.substring(1, v.len()), mut problem)
     }
     if (v.starts_with("'")) {
         str rest = v.substring(1, v.len())
@@ -174,7 +174,7 @@ pub func parse(str text) -> Dotenv {
             continue
         }
         List[str] problem = list_new()
-        str value = value_of(line.substring(eq + 1, line.len()), problem)
+        str value = value_of(line.substring(eq + 1, line.len()), mut problem)
         if (problem.len() > 0) {
             env.problems.push("line {n}: " + problem.get(0))
             continue
